@@ -11,9 +11,9 @@ build:
 
 # Run the application
 run:
-	@go run cmd/api/main.go &
-	@pnpm install --prefer-offline --no-fund --prefix ./frontend
-	@pnpm run dev --prefix ./frontend
+	@$env:PORT=8081; go run cmd/api/main.go &
+	@cd frontend && pnpm install --prefer-offline
+	@cd frontend && pnpm run dev
 # Create DB container
 docker-run:
 	@docker compose up --build

@@ -1,4 +1,4 @@
-FROM golang:1.24.4-alpine AS build
+FROM golang:1.24.5-alpine AS build
 
 WORKDIR /app
 
@@ -19,13 +19,17 @@ CMD ["./main"]
 FROM node:20 AS frontend_builder
 WORKDIR /frontend
 
+# Install pnpm
+RUN npm install -g pnpm
+
 COPY frontend/package*.json ./
+COPY frontend/pnpm-lock.yaml ./
 RUN pnpm install
 COPY frontend/. .
 RUN pnpm run build
 
 FROM node:23-slim AS frontend
-RUN pnpm install -g serve
+RUN npm install -g serve
 COPY --from=frontend_builder /frontend/dist /app/dist
 EXPOSE 5173
 CMD ["serve", "-s", "/app/dist", "-l", "5173"]
